@@ -3,7 +3,7 @@ AI tools for FPGA development
 
 AI agent skills (`SKILL.md` format) for FPGA engineering work: terminology,
 design decisions, session handoffs, specifications, out-of-context
-evaluation of modules and regression baselines.
+evaluation of modules, regression baselines and spaced-repetition learning.
 
 ## Skills
 
@@ -15,6 +15,9 @@ evaluation of modules and regression baselines.
 | [`ooc-evaluation`](skills/basic/README.md#ooc-evaluation) | basic | Synthesizes one module out of context (AMD Vivado, Intel/Altera Quartus, Microchip Libero, Lattice Radiant/Diamond) and writes an `OOC-<timestamp>.md` report: versions, part, tool, utilization, logic levels, critical paths. |
 | [`regressions-baseline`](skills/basic/README.md#regressions-baseline) | basic | Finds the tests of a module from its `SPECIFICATION.md`, runs them twice and records PASS/FAIL/HANG/UNSTABLE/SEED-DEPENDENT per test in `REGRESSIONS.md`; later runs append results per change. Tool-independent. |
 | [`create-specification`](skills/advanced/README.md#create-specification) | advanced | Interviews the user and writes a `SPECIFICATION.md` for a new feature or module, checked against the codebase and previous ADRs. Started by the user only. |
+| [`learn`](skills/advanced/README.md#learn) | advanced | Tutors the user with spaced repetition: one due learning card per call (read, reread and summarize, recall, review at 1-8 months). Started by the user only. |
+| [`learn-subject`](skills/advanced/README.md#learn-subject) | advanced | Lists proposed learning cards; the user picks the ones to learn, the rest are deleted. Started by the user only. |
+| [`learn-topics`](skills/advanced/README.md#learn-topics) | advanced | Finds one digital design or verification topic (FPGA and ASIC) in the session and proposes it as a learning card, in the background. |
 
 - [Basic skills](skills/basic/README.md) are standalone: each one can be used
   alone or by other skills.
@@ -32,13 +35,17 @@ skills/
 │   ├── ooc-evaluation/        SKILL.md, references/ (one file per vendor, agent instructions)
 │   └── regressions-baseline/  SKILL.md, references/ (agent instructions)
 └── advanced/
-    └── create-specification/  SKILL.md
+    ├── create-specification/  SKILL.md
+    ├── learn/                 SKILL.md, scripts/cards.py, data/ (created on first use)
+    ├── learn-subject/         SKILL.md
+    └── learn-topics/          SKILL.md, references/ (agent instructions)
 ```
 
 ## Requirements
 
-- Python 3.12+ for the `adr` and `dictionary` scripts (standard library only).
-  `dictionary.py` uses `fcntl`, so it runs on Linux and macOS, not on Windows.
+- Python 3.12+ for the `adr`, `dictionary` and `learn` scripts (standard library
+  only). `dictionary.py` and `cards.py` use `fcntl`, so they run on Linux and
+  macOS, not on Windows.
 - `ooc-evaluation`: the project's FPGA vendor tool installed locally, and Git or
   SVN for the project and module versions.
 

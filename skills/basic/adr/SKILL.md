@@ -117,6 +117,9 @@ Global option `--root PATH` overrides the configured location for one call.
 2. Show the user the proposed title, fields and text, and wait for approval.
 3. Create it with `adr.py new`. Add optional sections by editing the created file.
 4. Run `adr.py check`.
+5. If the `learn-topics` skill is available, use it on this session. It proposes at
+   most one learning card in the background; do not wait for it. If it is not
+   available, skip this step.
 
 ## When a decision changes
 

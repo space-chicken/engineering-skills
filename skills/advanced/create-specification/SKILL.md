@@ -138,3 +138,9 @@ file.
 Go through the decisions made during steps 1 to 4. Offer an ADR for each one that
 meets the `adr` skill's "When to offer an ADR" test, and follow that skill's
 process to write it. Never write an ADR without the user's approval.
+
+### 7. Learning topics
+
+Use the `learn-topics` skill on this session. It proposes at most one learning card
+and works in the background, so do not wait for it. If the `learn-topics` skill is
+not available, skip this step.

@@ -12,9 +12,49 @@ conditions, but never the implementation. It then clarifies vague terms and chec
 the answers against the codebase and previous ADRs. It reports every conflict and
 asks the user about each one until all are resolved. The result is a
 `SPECIFICATION.md` with one paragraph per category. New decisions are offered as
-ADRs.
+ADRs. At the end, it starts `learn-topics` to propose a learning card.
 
 ### Dependencies
 
 - [`adr`](../basic/README.md#adr) skill (optional: without it, previous decisions are not checked and new ones are not recorded)
 - [`dictionary`](../basic/README.md#dictionary) skill (optional: without it, the user is asked what each term means)
+- [`learn-topics`](#learn-topics) skill (optional: without it, no learning card is proposed)
+
+## Learn
+
+An AI skill, started only by the user, that tutors the user with spaced repetition.
+Each call presents the one most overdue learning card and runs its stage: read
+it and ask questions; read it again and write a 1-3 sentence summary; recall it
+from the summary alone and get told what was missed; then review it at 1, 2, 4
+and 8 months before it retires. Day intervals count working days only. It owns the
+card format and the cards file (`data/cards.jsonl`, one card per line) and a
+script that schedules the cards.
+
+### Dependencies
+
+- None
+
+## Learn subject
+
+An AI skill, started only by the user, that lists the proposed learning cards
+(subject and one sentence each) and asks which ones to learn. Chosen cards are
+scheduled for the next working day; the others are deleted permanently.
+
+### Dependencies
+
+- [`learn`](#learn) skill (its script and cards file)
+
+## Learn topics
+
+An AI skill that finds one topic of digital design or verification (FPGA and
+ASIC) in the current session and has a background AI agent write it as a proposed
+learning card: one paragraph, close to books and articles, with optional generic
+examples and references. At most one card per scan; topics that need project
+context or company terms are dropped, and an existing card is extended instead of
+duplicated. Started by the user, by `create-specification` and `adr` at their
+end, or by the AI agent after reading a codebase.
+
+### Dependencies
+
+- [`learn`](#learn) skill (its script, card format and cards file)
+- [`dictionary`](../basic/README.md#dictionary) skill (optional: without it, company terms are not checked)
