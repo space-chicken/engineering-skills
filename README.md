@@ -46,8 +46,9 @@ skills/
 - Python 3.12+ for the `adr`, `dictionary` and `learn` scripts (standard library
   only). `dictionary.py` and `cards.py` use `fcntl`, so they run on Linux and
   macOS, not on Windows.
-- `ooc-evaluation`: the project's FPGA vendor tool installed locally, and Git or
-  SVN for the project and module versions.
+- `ooc-evaluation`: the project's FPGA vendor tool that AI can reach. Git or SVN
+  is optional: without it, the report says `Not under version control` for the
+  project and module versions.
 
 ## License
 
