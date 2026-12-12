@@ -1,0 +1,6 @@
+# Skills
+
+- [basic](basic/README.md): standalone skills, used alone or by other skills
+  (`adr`, `dictionary`, `handoff`).
+- [advanced](advanced/README.md): skills that build on basic skills to carry out
+  larger tasks (`create-specification`).
