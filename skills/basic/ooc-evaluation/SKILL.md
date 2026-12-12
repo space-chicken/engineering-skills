@@ -65,15 +65,21 @@ control` for the versions.
    listed in step 3 into the run directory).
 2. Otherwise identify the tool from the project files (`.xpr`/`.tcl` with
    `synth_design` → Vivado; `.qpf`/`.qsf` → Quartus; `.prjx` → Libero; `.rdf` →
-   Radiant; `.ldf` → Diamond) and check it is installed (`command -v vivado`,
-   `quartus_sh`, `libero`, `radiantc`, `diamondc`/`pnmainc`). Use the version
-   the project was made with when it is recorded and several are installed.
+   Radiant; `.ldf` → Diamond). Then find how to run it, in this order:
+   1. **Session context**: the conversation, CLAUDE.md, memory and open files
+      (e.g. the tool runs on another machine over ssh, or needs an environment
+      script sourced first).
+   2. **Local install**: `command -v vivado`, `quartus_sh`, `libero`,
+      `radiantc`, `diamondc`/`pnmainc`.
+
+   Use the version the project was made with when it is recorded and several
+   are available.
 3. If the tool or the method cannot be determined for sure (no project file,
-   several tools, tool not installed, a vendor without a file in
-   `references/`), **ask the user** which tool, version and command to
-   use. Do not continue before the answer.
-4. Tell the user in 2-4 lines what will run: tool + version, module, part,
-   clock(s), run directory.
+   several tools, tool found neither in the session context nor installed
+   locally, a vendor without a file in `references/`), **ask the user** which
+   tool, version and command to use. Do not continue before the answer.
+4. Tell the user in 2-4 lines what will run: tool + version and how it is run,
+   module, part, clock(s), run directory.
 
 ## 3. Launch the OOC agent
 
@@ -89,7 +95,7 @@ see this conversation or this skill):
 - First instruction: read `<skill folder>/references/ooc-agent.md` and
   `<skill folder>/references/<vendor>.md` (absolute paths; `<skill folder>` is the
   folder of this SKILL.md) and follow them.
-- Tool: exact executable and version.
+- Tool: exact executable, version and how to run it (as found in step 2).
 - Module name, full list of source files (absolute paths, with VHDL libraries),
   generics/parameters, part, clock ports and periods.
 - Project name, project version, module version (as collected in step 1).
