@@ -15,3 +15,16 @@ to the AI agent automatically. New terms are added when their meaning is clear f
 ### Dependencies
 
 None
+
+## ADR
+
+An AI skill that records Architecture Decision Records (ADRs) for FPGA projects:
+short notes on *why* a design decision was made, when that decision is hard to
+reverse, would surprise a future reader, and came from a real trade-off. ADRs of
+all projects live in one central repository, one file per decision, numbered
+globally. A script creates, searches, supersedes and checks them; superseded ADRs
+are kept, because older boards and bitstreams may still be in the field.
+
+### Dependencies
+
+None
