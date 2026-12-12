@@ -16,5 +16,5 @@ ADRs.
 
 ### Dependencies
 
-- `adr` skill (optional: without it, previous decisions are not checked and new ones are not recorded)
-- `dictionary` skill (optional: without it, the user is asked what each term means)
+- [`adr`](../basic/README.md#adr) skill (optional: without it, previous decisions are not checked and new ones are not recorded)
+- [`dictionary`](../basic/README.md#dictionary) skill (optional: without it, the user is asked what each term means)

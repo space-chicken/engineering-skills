@@ -9,10 +9,6 @@ terminology: acronyms, product and family names, and tool terms. When such a ter
 appears in a prompt, document, code comment or web result, its definition is given
 to the AI agent automatically. New terms are added when their meaning is clear from context.
 
-### Dependencies
-
-None
-
 ## ADR
 
 An AI skill that records Architecture Decision Records (ADRs) for FPGA projects:
@@ -21,10 +17,6 @@ reverse, would surprise a future reader, and came from a real trade-off. ADRs of
 all projects live in one central repository, one file per decision, numbered
 globally. A script creates, searches, supersedes and checks them; superseded ADRs
 are kept, because older boards and bitstreams may still be in the field.
-
-### Dependencies
-
-None
 
 ## Handoff
 
@@ -35,7 +27,3 @@ steps, open questions and suggested skills. Only verified facts go in; other
 artifacts (specs, ADRs, commits) are referenced, not copied, and sensitive data is
 redacted. A new session reads the document, checks it against the current state of
 the project, and confirms the next step with the user before continuing.
-
-### Dependencies
-
-None
