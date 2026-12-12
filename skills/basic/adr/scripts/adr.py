@@ -20,14 +20,14 @@ projects. File layout (Format-Version 1):
     ## Considered Options      (optional)
     ## Consequences            (optional)
 
-Standard library only. Requires Python 3.12+.
+Standard library only. Requires Python 3.9+.
 """
 from __future__ import annotations
 
 import sys
 
-if sys.version_info < (3, 12):
-    sys.exit("adr.py requires Python 3.12 or newer")
+if sys.version_info < (3, 9):
+    sys.exit("adr.py requires Python 3.9 or newer")
 
 import argparse
 import datetime

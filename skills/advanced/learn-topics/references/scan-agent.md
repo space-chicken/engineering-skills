@@ -2,7 +2,9 @@
 
 You receive a subject, a short description of what it should cover, and
 optionally a generic example. You write **at most one** card. Use only the script
-`cards.py` whose path you were given; never edit the cards file by hand.
+`cards.py` whose path you were given; never edit the cards file by hand. If the
+script says the cards folder is not set yet, stop and return that message: never
+set the folder yourself.
 
 ## 1. Check for an existing card
 

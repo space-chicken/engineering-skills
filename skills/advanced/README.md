@@ -27,8 +27,8 @@ Each call presents the one most overdue learning card and runs its stage: read
 it and ask questions; read it again and write a 1-3 sentence summary; recall it
 from the summary alone and get told what was missed; then review it at 1, 2, 4
 and 8 months before it retires. Day intervals count working days only. It owns the
-card format and the cards file (`data/cards.jsonl`, one card per line) and a
-script that schedules the cards.
+card format and the cards file (`cards.jsonl`, one card per line, in a folder
+the user chooses on first use) and a script that schedules the cards.
 
 ### Dependencies
 

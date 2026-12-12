@@ -36,14 +36,14 @@ skills/
 │   └── regressions-baseline/  SKILL.md, references/ (agent instructions)
 └── advanced/
     ├── create-specification/  SKILL.md
-    ├── learn/                 SKILL.md, scripts/cards.py, data/ (created on first use)
+    ├── learn/                 SKILL.md, scripts/cards.py
     ├── learn-subject/         SKILL.md
     └── learn-topics/          SKILL.md, references/ (agent instructions)
 ```
 
 ## Requirements
 
-- Python 3.12+ for the `adr`, `dictionary` and `learn` scripts (standard library
+- Python 3.9+ for the `adr`, `dictionary` and `learn` scripts (standard library
   only). `dictionary.py` and `cards.py` use `fcntl`, so they run on Linux and
   macOS, not on Windows.
 - `ooc-evaluation`: the project's FPGA vendor tool that AI can reach. Git or SVN

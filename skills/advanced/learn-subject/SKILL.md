@@ -9,6 +9,8 @@ disable-model-invocation: true
 Let the user choose which PROPOSED cards to learn. Uses the `learn` skill's script
 and cards file: `python3 ../learn/scripts/cards.py <command>` (path relative to
 this skill's folder). If the `learn` skill is not available, tell the user and stop.
+If the script says the cards folder is not set yet, follow "Cards folder" in
+`../learn/SKILL.md`.
 
 ## Workflow
 

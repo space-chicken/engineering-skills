@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """cards: learning cards with spaced repetition (learn, learn-subject, learn-topics).
 
-Storage: JSON Lines (data/cards.jsonl by default), one card per line, short keys,
-empty fields left out. Standard library only, Python 3.12+.
+Storage: JSON Lines, cards.jsonl in the cards folder chosen by the user (proposed
+default: data/ in the learn skill's folder), one card per line, short keys,
+empty fields left out. Standard library only, Python 3.9+.
 
 Stages: PROPOSED -> READ -> REREAD -> RECALL -> REVIEW (1, 2, 4, 8 months) -> RETIRED.
 A RECALL with a lot missed goes back to REREAD. Rejected PROPOSED cards are deleted.
@@ -11,8 +12,8 @@ periods whose due date moves to Monday when it falls on a weekend. Every interva
 starts from the day the stage is finished.
 
 Commands:
-  where                 show the cards file and where its location came from
-  set-file PATH         store another cards file location in config.json
+  where                 show the cards folder and where its location came from
+  set-root PATH         store the cards folder in config.json
   list                  list cards (id, status, due, subject, brief)
   show ID               print one card
   add                   add a PROPOSED card (JSON object on stdin)
@@ -27,8 +28,8 @@ Commands:
 """
 import sys
 
-if sys.version_info < (3, 12):
-    sys.exit("cards: Python 3.12+ is required")
+if sys.version_info < (3, 9):
+    sys.exit("cards: Python 3.9+ is required")
 
 import argparse
 import calendar
@@ -42,7 +43,8 @@ from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 CONFIG_FILE = SKILL_DIR / "config.json"
-DEFAULT_FILE = SKILL_DIR / "data" / "cards.jsonl"
+DEFAULT_ROOT = SKILL_DIR / "data"
+CARDS_NAME = "cards.jsonl"
 
 ACTIVE = ("READ", "REREAD", "RECALL", "REVIEW")
 STATUSES = ("PROPOSED",) + ACTIVE + ("RETIRED",)
@@ -61,15 +63,44 @@ class CardError(Exception):
 
 # ---------------------------------------------------------------- location
 
-def cards_file() -> tuple[Path, str]:
-    if CONFIG_FILE.exists():
+def configured_root():
+    """The cards folder from config.json, or None when it is not set yet."""
+    if not CONFIG_FILE.exists():
+        return None
+    try:
+        p = json.loads(CONFIG_FILE.read_text(encoding="utf-8")).get("cards_root")
+    except (json.JSONDecodeError, AttributeError) as ex:
+        raise CardError(f"{CONFIG_FILE}: invalid config: {ex}")
+    return Path(p).expanduser() if p else None
+
+
+def save_root(root: Path) -> None:
+    CONFIG_FILE.write_text(json.dumps({"cards_root": str(root)}, indent=2) + "\n",
+                           encoding="utf-8")
+
+
+def first_use_root() -> Path:
+    """No folder configured yet: ask the user (terminal) or tell the caller to ask."""
+    if sys.stdin.isatty() and sys.stdout.isatty():
+        print("The cards folder is not set yet.")
         try:
-            p = json.loads(CONFIG_FILE.read_text(encoding="utf-8")).get("cards_file")
-        except json.JSONDecodeError as ex:
-            raise CardError(f"{CONFIG_FILE}: invalid JSON: {ex}")
-        if p:
-            return Path(p).expanduser(), f"config ({CONFIG_FILE})"
-    return DEFAULT_FILE, "default"
+            answer = input(f"Cards folder [{DEFAULT_ROOT}]: ").strip()
+        except EOFError:
+            answer = ""
+        root = Path(answer).expanduser().resolve() if answer else DEFAULT_ROOT
+        save_root(root)
+        print(f"cards folder set to {root}\n")
+        return root
+    raise CardError(
+        "the cards folder is not set yet.\n"
+        f"Ask the user where the cards folder should be (default: {DEFAULT_ROOT}),\n"
+        "then run: cards.py set-root PATH")
+
+
+def resolve_root(arg):
+    if arg:
+        return Path(arg).expanduser().resolve()
+    return configured_root() or first_use_root()
 
 
 # ---------------------------------------------------------------- storage
@@ -192,17 +223,25 @@ def read_content(require_all: bool) -> dict:
     return data
 
 
-def cmd_where(a, path, src):
-    print(f"{path} ({src})")
+def cmd_where(a):
+    if a.root:
+        root, src = Path(a.root).expanduser().resolve(), "--root"
+    else:
+        root = configured_root()
+        if root is None:
+            print(f"not set yet (default proposal: {DEFAULT_ROOT})")
+            return
+        src = "config"
+    print(f"{root}  (source: {src}, exists: {root.is_dir()})")
 
 
-def cmd_set_file(a, path, src):
-    p = Path(a.path).expanduser().resolve()
-    CONFIG_FILE.write_text(json.dumps({"cards_file": str(p)}, indent=2) + "\n", encoding="utf-8")
-    print(f"cards file: {p}")
+def cmd_set_root(a):
+    root = Path(a.path).expanduser().resolve()
+    save_root(root)
+    print(f"cards folder set to {root}")
 
 
-def cmd_list(a, path, src):
+def cmd_list(a, path):
     cards = load(path)
     if a.status:
         cards = [c for c in cards if c["status"] in a.status]
@@ -217,11 +256,11 @@ def cmd_list(a, path, src):
         print(f"{c['id']:>4}  {c['status']:<8}  {c.get('due', '-'):<10}  {c['subject']} - {c['brief']}")
 
 
-def cmd_show(a, path, src):
+def cmd_show(a, path):
     emit(find(load(path), a.id), a.json)
 
 
-def cmd_add(a, path, src):
+def cmd_add(a, path):
     data = read_content(require_all=True)
     with locked(path):
         cards = load(path)
@@ -234,7 +273,7 @@ def cmd_add(a, path, src):
     print(f"added card {card['id']}: {card['subject']}")
 
 
-def cmd_extend(a, path, src):
+def cmd_extend(a, path):
     data = read_content(require_all=False)
     if "subject" in data:
         raise CardError("extend cannot change the subject")
@@ -248,7 +287,7 @@ def cmd_extend(a, path, src):
     print(f"extended card {a.id}: {c['subject']}")
 
 
-def cmd_accept(a, path, src):
+def cmd_accept(a, path):
     with locked(path):
         cards = load(path)
         sel = [find(cards, i) for i in a.ids]
@@ -263,7 +302,7 @@ def cmd_accept(a, path, src):
         print(f"accepted card {c['id']}: {c['subject']} (READ, due {due})")
 
 
-def cmd_reject(a, path, src):
+def cmd_reject(a, path):
     with locked(path):
         cards = load(path)
         sel = [find(cards, i) for i in a.ids]
@@ -276,7 +315,7 @@ def cmd_reject(a, path, src):
         print(f"deleted card {c['id']}: {c['subject']}")
 
 
-def cmd_due(a, path, src):
+def cmd_due(a, path):
     today = a.today.isoformat()
     cards = load(path)
     due = sorted((c for c in cards if c["status"] in ACTIVE and c["due"] <= today),
@@ -290,7 +329,7 @@ def cmd_due(a, path, src):
         print(f"\n({len(due) - 1} more card(s) due)")
 
 
-def cmd_qa(a, path, src):
+def cmd_qa(a, path):
     if not a.question.strip() or not a.answer.strip():
         raise CardError("question and answer must not be empty")
     with locked(path):
@@ -301,7 +340,7 @@ def cmd_qa(a, path, src):
     print(f"card {a.id}: Q&A added ({len(c['qa'])} in total)")
 
 
-def cmd_note(a, path, src):
+def cmd_note(a, path):
     fields = {k: v.strip() for k, v in (("summary", a.summary), ("elaboration", a.elaboration),
                                         ("feedback", a.feedback)) if v is not None}
     if not fields or not all(fields.values()):
@@ -314,7 +353,7 @@ def cmd_note(a, path, src):
     print(f"card {a.id}: set {', '.join(fields)}")
 
 
-def cmd_done(a, path, src):
+def cmd_done(a, path):
     t = a.today
     with locked(path):
         cards = load(path)
@@ -356,13 +395,13 @@ def main(argv=None):
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--today", type=date.fromisoformat, default=date.today(),
                    help="treat this date (YYYY-MM-DD) as today; for testing")
-    p.add_argument("--file", help="use this cards file for one call")
+    p.add_argument("--root", help="cards folder for one call (overrides config.json)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("where").set_defaults(fn=cmd_where)
-    s = sub.add_parser("set-file")
+    sub.add_parser("where").set_defaults(fn=cmd_where, no_file=True)
+    s = sub.add_parser("set-root")
     s.add_argument("path")
-    s.set_defaults(fn=cmd_set_file)
+    s.set_defaults(fn=cmd_set_root, no_file=True)
     s = sub.add_parser("list")
     s.add_argument("--status", nargs="+", choices=STATUSES)
     s.add_argument("--all", action="store_true", help="include RETIRED cards")
@@ -402,11 +441,10 @@ def main(argv=None):
 
     a = p.parse_args(argv)
     try:
-        if a.file:
-            path, src = Path(a.file).expanduser(), "--file"
+        if getattr(a, "no_file", False):
+            a.fn(a)
         else:
-            path, src = cards_file()
-        a.fn(a, path, src)
+            a.fn(a, resolve_root(a.root) / CARDS_NAME)
     except CardError as ex:
         print(f"error: {ex}", file=sys.stderr)
         return 1

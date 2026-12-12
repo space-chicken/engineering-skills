@@ -9,7 +9,7 @@ Architecture Decision Records for FPGA work, multi-vendor. One central ADR
 repository holds the ADRs of all projects, one ADR per file, numbered globally.
 
 Script: `python3 scripts/adr.py <command>` (path relative to this skill's folder;
-Python 3.12+, standard library only). Always use the script to search, number,
+Python 3.9+, standard library only). Always use the script to search, number,
 create and supersede ADRs.
 
 ## PRIVACY RULE: ADR numbers stay local

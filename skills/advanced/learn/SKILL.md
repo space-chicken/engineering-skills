@@ -11,14 +11,30 @@ card**: the most overdue one. The cards come from the user's own sessions (see t
 `learn-topics` and `learn-subject` skills).
 
 Script: `python3 scripts/cards.py <command>` (path relative to this skill's folder;
-Python 3.12+, standard library only). Always use the script to read, change and
+Python 3.9+, standard library only). Always use the script to read, change and
 reschedule cards; never edit the cards file by hand.
 
-## Cards file
+## Cards folder
 
-Default: `data/cards.jsonl` in this skill's folder. `cards.py where` shows the
-location in use; `cards.py set-file PATH` changes it, but only when the user gives
-the path. One card per line, short keys, empty fields left out.
+The cards are stored in `cards.jsonl` in the cards folder: one card per line,
+short keys, empty fields left out.
+
+```bash
+cards.py where            # shows the folder and where it came from
+cards.py set-root PATH    # stores the folder in config.json (next to this file)
+```
+
+On first use (no `config.json` yet) the folder must be chosen by the user:
+
+- Run in a terminal, the script asks for the folder itself and proposes the
+  default (the `data/` folder of this skill); Enter accepts the default.
+- Run without a terminal (e.g. by an AI agent), the script stops with
+  "the cards folder is not set yet" and names the default. Then **ask the user
+  where the cards folder should be**, proposing that default, and run `set-root`
+  with the answer, even if they pick the default. Never choose the folder
+  yourself.
+
+Global option `--root PATH` overrides the configured folder for one call.
 
 ## Card format
 

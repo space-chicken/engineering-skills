@@ -2,7 +2,7 @@
 """dictionary: vendor- and company-specific terminology dictionary.
 
 Storage: a human-readable Markdown file (data/dictionary.md), one "## " section
-per entry. Standard library only, Python 3.12+.
+per entry. Standard library only, Python 3.9+.
 
 Commands:
   lookup TERM...      find entries (alias exact > prefix > substring)
@@ -14,10 +14,12 @@ Commands:
   hook                hook mode for AI agent hooks (reads hook JSON on stdin;
                       the JSON format follows Claude Code hooks)
 """
+from __future__ import annotations
+
 import sys
 
-if sys.version_info < (3, 12):
-    sys.exit("dictionary: Python 3.12+ is required")
+if sys.version_info < (3, 9):
+    sys.exit("dictionary: Python 3.9+ is required")
 
 import fcntl
 import json

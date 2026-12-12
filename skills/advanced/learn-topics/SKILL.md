@@ -40,6 +40,10 @@ If no topic qualifies, tell the user in one line and stop.
 
 ## 2. Hand it to a background agent
 
+First run `cards.py where` in the main session. If the cards folder is not set
+yet, follow "Cards folder" in `../learn/SKILL.md` before starting the agent: the
+agent cannot ask the user.
+
 Start a **separate agent in the background** and continue with the session. Give it
 only:
 
