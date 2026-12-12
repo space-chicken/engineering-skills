@@ -39,3 +39,16 @@ the main session checks a few of its values against the tool reports. The result
 `OOC-<timestamp>.md` report in the project root: project and module versions
 (Git or SVN), target part, tool, utilization, logic-level distribution and the
 critical paths at the highest logic level.
+
+## Regressions baseline
+
+An AI skill that keeps `REGRESSIONS.md`, the regression record of one module
+described by a `SPECIFICATION.md`. The first time, a separate AI agent finds the
+tests of the module (its own tests, else higher-level tests that contain it; for
+a new module, the tests of the modules it touches) and the user confirms the
+list. Another agent runs them twice and writes the file: how the tests are run,
+then one entry per test with PASS, FAIL, HANG, UNSTABLE (status changed with the
+same seed) or SEED-DEPENDENT (status changed with different seeds), the tool's
+message and the seed. Later runs execute each test once and append a result
+labeled with the change being checked. Tool-independent: how tests are run is
+taken from the project.
