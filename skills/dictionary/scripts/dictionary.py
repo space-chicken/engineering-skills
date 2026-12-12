@@ -11,7 +11,8 @@ Commands:
   remove KEYWORD      delete an entry
   list                print all entries
   ignore TERM...      add general terms to the stoplist (hook stops flagging them)
-  hook                Claude Code hook mode (reads hook JSON on stdin)
+  hook                hook mode for AI agent hooks (reads hook JSON on stdin;
+                      the JSON format follows Claude Code hooks)
 """
 import sys
 
@@ -520,7 +521,7 @@ def main(argv=None):
     s.add_argument("terms", nargs="+")
     s.set_defaults(fn=cmd_ignore)
 
-    sub.add_parser("hook", help="Claude Code hook mode (JSON on stdin)").set_defaults(fn=None)
+    sub.add_parser("hook", help="hook mode for AI agent hooks (JSON on stdin)").set_defaults(fn=None)
 
     a = p.parse_args(argv)
     try:

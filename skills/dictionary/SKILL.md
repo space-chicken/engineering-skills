@@ -8,7 +8,7 @@ description: Look up, add or update vendor-specific or company-specific ASIC/FPG
 A global dictionary of vendor- and company-specific terms, stored as Markdown in
 `data/dictionary.md`. Always use the script; never read the whole file.
 
-Script: `python3 ~/.claude/skills/dictionary/scripts/dictionary.py <command>`
+Script: `python3 scripts/dictionary.py <command>` (path relative to this skill's folder)
 
 ## Lookup (fast; batch several terms in one call)
 
