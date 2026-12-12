@@ -27,3 +27,15 @@ steps, open questions and suggested skills. Only verified facts go in; other
 artifacts (specs, ADRs, commits) are referenced, not copied, and sensitive data is
 redacted. A new session reads the document, checks it against the current state of
 the project, and confirms the next step with the user before continuing.
+
+## OOC evaluation
+
+An AI skill that synthesizes one FPGA module out of context (OOC) and reports its
+size and logic depth. It finds the tool and OOC method from the project (AMD
+Vivado, Intel/Altera Quartus, Microchip Libero, Lattice Radiant/Diamond) and asks
+the user when they cannot be determined. A separate AI agent runs the synthesis in
+a temporary run directory, without changing the project, and writes the report;
+the main session checks a few of its values against the tool reports. The result is an
+`OOC-<timestamp>.md` report in the project root: project and module versions
+(Git or SVN), target part, tool, utilization, logic-level distribution and the
+critical paths at the highest logic level.
