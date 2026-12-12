@@ -28,3 +28,17 @@ are kept, because older boards and bitstreams may still be in the field.
 ### Dependencies
 
 None
+
+## Handoff
+
+An AI skill that carries unfinished work from one AI session to the next. Before a
+session is cleared or ended, it writes a dated handoff document to the OS temporary
+directory: the user's instructions and decisions, the state of the work, next
+steps, open questions and suggested skills. Only verified facts go in; other
+artifacts (specs, ADRs, commits) are referenced, not copied, and sensitive data is
+redacted. A new session reads the document, checks it against the current state of
+the project, and confirms the next step with the user before continuing.
+
+### Dependencies
+
+None
