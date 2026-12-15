@@ -5,6 +5,13 @@ All notable changes, grouped by skill. Versions follow
 
 ## Unreleased
 
+### Added
+
+- `solution-modeling`: new skill. Checks the user's plain-text solution for a
+  `SPECIFICATION.md` against the specification, ADRs and the codebase, reports
+  each problem with a severity, and iterates until no high or medium problem is
+  left. Keeps the result in `SOLUTION.md`.
+
 ### Changed
 
 - `create-specification`: the interview asks only for Goal, Rules and Success.

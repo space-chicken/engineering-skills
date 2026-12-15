@@ -2,7 +2,7 @@
 AI tools for FPGA development
 
 AI agent skills (`SKILL.md` format) for FPGA engineering work: terminology,
-design decisions, session handoffs, specifications, out-of-context
+design decisions, session handoffs, specifications, solution reviews, out-of-context
 evaluation of modules, regression baselines and spaced-repetition learning.
 
 ## Skills
@@ -15,6 +15,7 @@ evaluation of modules, regression baselines and spaced-repetition learning.
 | [`ooc-evaluation`](skills/basic/README.md#ooc-evaluation) | basic | Synthesizes one module out of context (AMD Vivado, Intel/Altera Quartus, Microchip Libero, Lattice Radiant/Diamond) and writes an `OOC-<timestamp>.md` report: versions, part, tool, utilization, logic levels, critical paths. |
 | [`run-regression`](skills/basic/README.md#run-regression) | basic | Finds the tests closest to a module from its `SPECIFICATION.md` (unit, else subsystem, else system), runs them and records PASS/FAIL/HANG and the time per test in `REGRESSIONS.md`; later runs append a section and report whether any status changed. Lists the specification cases no test covers. Tool-independent. |
 | [`create-specification`](skills/advanced/README.md#create-specification) | advanced | Interviews the user and writes a `SPECIFICATION.md` for a new feature or module, checked against the codebase and previous ADRs. Started by the user only. |
+| [`solution-modeling`](skills/advanced/README.md#solution-modeling) | advanced | Asks the user for a plain-text overview of how to implement a `SPECIFICATION.md`, checks it against the specification, ADRs and the codebase, and reports each problem briefly with a severity (low, medium, high), without suggesting fixes. Iterates until no high or medium problem is left; keeps the result in `SOLUTION.md`. Started by the user only. |
 | [`learn`](skills/advanced/README.md#learn) | advanced | Tutors the user with spaced repetition: one due learning card per call (read, reread and summarize, recall, review at 1-8 months). Started by the user only. |
 | [`learn-subject`](skills/advanced/README.md#learn-subject) | advanced | Lists proposed learning cards; the user picks the ones to learn, the rest are deleted. Started by the user only. |
 | [`learn-topics`](skills/advanced/README.md#learn-topics) | advanced | Finds one digital design or verification topic (FPGA and ASIC) in the session and proposes it as a learning card, in the background. |
@@ -36,6 +37,7 @@ skills/
 │   └── run-regression/        SKILL.md, references/ (agent instructions)
 └── advanced/
     ├── create-specification/  SKILL.md
+    ├── solution-modeling/     SKILL.md, references/ (agent instructions)
     ├── learn/                 SKILL.md, scripts/cards.py
     ├── learn-subject/         SKILL.md
     └── learn-topics/          SKILL.md, references/ (agent instructions)

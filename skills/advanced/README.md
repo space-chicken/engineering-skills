@@ -21,6 +21,25 @@ ADRs. At the end, it starts `learn-topics` to propose a learning card.
 - [`dictionary`](../basic/README.md#dictionary) skill (optional: without it, the user is asked what each term means)
 - [`learn-topics`](#learn-topics) skill (optional: without it, no learning card is proposed)
 
+## Solution modeling
+
+An AI skill, started only by the user, that checks how the user wants to
+implement a `SPECIFICATION.md` before any code is written. The user describes the
+solution in plain text; the skill checks it against the specification, the active
+ADRs and the codebase, and reports every problem in one brief list, each with a
+severity (low, medium, high): parts of the specification the solution misses,
+unclear parts, violations, existing features it would break, and possible
+problems. It never suggests a fix unless the user asks for one. The user can ask
+about each point and revise the solution until no high or medium point is left.
+The result is kept in `SOLUTION.md`, next to `SPECIFICATION.md`; if the user
+cancels, the file is deleted. If the user skips the question, the skill stops
+and writes nothing.
+
+### Dependencies
+
+- [`create-specification`](#create-specification) skill (its `SPECIFICATION.md`)
+- [`adr`](../basic/README.md#adr) skill (optional: without it, previous decisions are not checked)
+
 ## Learn
 
 An AI skill, started only by the user, that tutors the user with spaced repetition.
