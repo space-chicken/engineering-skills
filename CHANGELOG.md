@@ -5,6 +5,13 @@ All notable changes, grouped by skill. Versions follow
 
 ## Unreleased
 
+### Changed
+
+- `create-specification`: the interview asks only for Goal, Rules and Success.
+  Context is read from the codebase and ADRs, and the user confirms it.
+  Hard constraints and Guidelines are merged into Rules, each marked strict or
+  preference. Escalation is removed.
+
 ## v0.1.0 - 2026-12-13
 
 First tagged version.

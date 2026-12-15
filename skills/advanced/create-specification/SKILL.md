@@ -1,6 +1,6 @@
 ---
 name: create-specification
-description: Interview the user and write a SPECIFICATION.md for a new feature or module, covering its goal, context, rules, success and escalation, without implementation details. Checks the answers against the codebase and previous decisions and resolves every conflict with the user first. Invoked by the user only.
+description: Interview the user and write a SPECIFICATION.md for a new feature or module, covering its goal, rules and success, with its context read from the codebase, without implementation details. Checks the answers against the codebase and previous decisions and resolves every conflict with the user first. Invoked by the user only.
 disable-model-invocation: true
 ---
 
@@ -15,7 +15,7 @@ read it. It says **why** the work is done, **what** is in and out of bounds, and
 - **No implementation.** The deepest level of detail is a module name. No signals,
   ports, registers, state machines, algorithms, code, file layouts or IP
   configurations. When the user gives an implementation detail, ask whether it is a
-  real constraint. If it is, state it at module level under Hard constraints.
+  real constraint. If it is, state it at module level as a strict rule under Rules.
   If it is not, leave it out.
 - **Facts only.** Every statement comes from the user, the codebase or an ADR.
   Never guess: ask.
@@ -32,20 +32,21 @@ read it. It says **why** the work is done, **what** is in and out of bounds, and
 
 ## Categories
 
-| Category | What it holds |
-|---|---|
-| Goal | Why the feature or module is created: the need or problem and the intended outcome. No implementation. |
-| Context | The starting point: existing modules and interfaces it touches (by name), device and toolchain, relevant previous decisions, and external limits such as clock, timing, resource or power budgets, given as numbers. |
-| Hard constraints | Must and must-not rules that are never broken, including what the implementer may and may not do (for example, modules it must not change). |
-| Guidelines | Preferences that may give way in a trade-off. Say what they give way to. |
-| Success | Acceptance criteria. Each one can be checked by a command or an observation. Together they mark the moment the work is complete. |
-| Escalation | When the implementer must stop and ask instead of continuing: a blocker, a hard constraint that cannot be met, a success criterion that cannot be reached, or a newly found conflict. |
+| Category | Source | What it holds |
+|---|---|---|
+| Goal | Interview | Why the feature or module is created: the need or problem and the intended outcome. No implementation. |
+| Context | Analysis (step 3) | The starting point: existing modules and interfaces it touches (by name), device and toolchain, relevant previous decisions, and limits such as clock, timing, resource or power budgets, given as numbers. |
+| Rules | Interview | What the implementer must, must not and should do (for example, modules it must not change). Mark each rule as **strict** (never broken) or **preference** (may give way in a trade-off; say what it gives way to). |
+| Success | Interview | Acceptance criteria. Each one can be checked by a command or an observation. Together they mark the moment the work is complete. |
 
 ## Workflow
 
 ### 1. Interview
 
-Ask about the categories one at a time, in the order of the table. Ask follow-up
+Ask about Goal, Rules and Success, one at a time, in this order. Do not ask about
+Context: step 3 reads it from the codebase and the ADRs. When asking about Rules,
+tell the user that they can give both guidelines to follow and restrictions or
+constraints that must never be broken. Ask follow-up
 questions until each category is clear. Do not suggest answers to the user unless
 asked.
 
@@ -69,10 +70,16 @@ Without changing anything:
   location of the codebase from the context, or ask the user. Run this analysis
   in a **separate agent** (subagent), so the file contents stay out of the main
   conversation. Give the agent the codebase path and the answers from steps 1
-  and 2. Tell it to change nothing, and to return only the conflicts and errors
-  it finds, each with its file path as evidence.
+  and 2. Tell it to change nothing, and to return only:
+  - the Context facts (see Categories) it finds, each with its file path;
+  - the conflicts and errors it finds, each with its file path as evidence.
 - Search the ADRs of the project with the `adr` skill (`adr.py search --project
-  ... --active`, plus keywords from the answers).
+  ... --active`, plus keywords from the answers). Relevant active decisions go
+  into Context, described without their numbers.
+
+Show the Context facts as a list with their sources and ask the user to confirm
+or correct them. A fact the codebase does not give (for example, a timing
+budget) is asked from the user; never guess it.
 
 Then report **all** possible conflicts and errors as a numbered list. Give the
 evidence for each one (file path, ADR number in the chat only):
@@ -80,7 +87,7 @@ evidence for each one (file path, ADR number in the chat only):
 - the answers contradict existing code, interfaces or modules;
 - the answers contradict an active ADR;
 - categories contradict each other (for example, a success criterion that breaks a
-  hard constraint, or a hard constraint that blocks the goal);
+  strict rule, or a strict rule that blocks the goal);
 - a success criterion that cannot be checked;
 - a category that is empty or incomplete;
 - a new name that clashes with an existing module;
@@ -113,19 +120,11 @@ Date: {YYYY-MM-DD}
 
 {One paragraph.}
 
-## Hard constraints
-
-{One paragraph.}
-
-## Guidelines
+## Rules
 
 {One paragraph.}
 
 ## Success
-
-{One paragraph.}
-
-## Escalation
 
 {One paragraph.}
 ```
