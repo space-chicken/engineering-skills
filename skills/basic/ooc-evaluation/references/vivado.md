@@ -18,17 +18,23 @@ OOC is native: `synth_design -mode out_of_context` inserts no I/O buffers.
 read_vhdl -library <lib> <file.vhd>
 read_verilog <file.v>
 read_verilog -sv <file.sv>
-read_ip <ip.xci>                 ;# IP must be generated for the same part
-read_xdc ooc_clocks.xdc          ;# create_clock lines only
+read_ip <ip.xci> ;# IP must be generated for the same part
+read_xdc ooc_clocks.xdc ;# create_clock lines only
+# read_xdc -mode out_of_context <file.xdc> also exists (2024.1 help): it is for constraints of
+# OOC output products of hierarchical modules/IP, on given cells; this flow uses plain read_xdc
 
 synth_design -top <module> -part <part> -mode out_of_context \
-    -generic {<NAME>=<value>}     ;# one -generic per generic/parameter, if any
+    -generic {<NAME>=<value>} ;# one -generic per generic/parameter, if any
 
 set fh [open tool_version.txt w]; puts $fh "Vivado [version -short]"; close $fh
 
 report_utilization -file utilization.rpt
-report_design_analysis -logic_level_distribution -file logic_levels.rpt
-# (verify) -logic_level_dist_paths <n> sets how many paths are counted
+report_ram_utilization -file ram_utilization.rpt ;# RAM mapping (BRAM/URAM/LUTRAM)
+report_timing_summary -file timing_summary.rpt ;# WNS/TNS per clock
+report_design_analysis -logic_level_distribution -logic_level_dist_paths 1000 \
+    -file logic_levels.rpt
+# -logic_level_dist_paths: number of critical paths counted (default 1000, 2024.1 help).
+# The table starts at level 1: Vivado has no level-0 column.
 
 # critical paths: worst paths at the highest logic level, max 10
 set paths [get_timing_paths -setup -max_paths 10000 -nworst 1 -sort_by slack]

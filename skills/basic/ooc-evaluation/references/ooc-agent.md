@@ -48,6 +48,12 @@ In the run directory, produce these files (exact names):
 - `tool_version.txt`: tool name and version as the tool prints it.
 - The tool log.
 
+Also produce these when the vendor file has a command for them:
+
+- `ram_utilization.rpt`: how memories were mapped (block RAM, UltraRAM,
+  distributed RAM).
+- `timing_summary.rpt`: timing summary with WNS and TNS per clock.
+
 ## 2. Write the report
 
 Write the report file named in your prompt:
