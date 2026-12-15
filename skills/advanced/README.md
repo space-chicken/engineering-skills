@@ -7,9 +7,10 @@ The basic skills each one uses are listed under its dependencies.
 
 An AI skill, started only by the user, that writes a specification for a new
 feature or module. It interviews the user about the goal, rules (strict or
-preference) and success criteria, but never the implementation. It then clarifies
-vague terms, reads the context from the codebase and previous ADRs, and checks
-the answers against them. It reports every conflict and
+preference) and success criteria, but never the implementation, and asks no
+follow-up questions during the interview. It then reads the context from the
+codebase and previous ADRs, checks the answers against them, and clarifies the
+vague terms that the codebase does not explain. It reports every conflict and
 asks the user about each one until all are resolved. The result is a
 `SPECIFICATION.md` with one paragraph per category. New decisions are offered as
 ADRs. At the end, it starts `learn-topics` to propose a learning card.

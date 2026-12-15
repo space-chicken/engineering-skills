@@ -12,21 +12,6 @@ Script: `python3 scripts/adr.py <command>` (path relative to this skill's folder
 Python 3.9+, standard library only). Always use the script to search, number,
 create and supersede ADRs.
 
-## PRIVACY RULE: ADR numbers stay local
-
-ADR numbers (e.g. `0007`, `ADR-0007`) are **for the user's use only**.
-
-- You MAY show them and refer to them in the console/chat with the user.
-- You MUST NEVER write them anywhere else: not in HDL/RTL comments, constraint
-  files (XDC/SDC/QSF/PDC/LPF), scripts, documents, specs, compliance documents,
-  commit messages, branch names, tags, pull/merge requests, issue trackers,
-  emails, or any request to an external service.
-- If a reference to the reasoning is needed outside the ADR repository, ask the
-  user how they want it referenced. Do not decide yourself.
-
-The only place ADR numbers may appear in files is inside the ADR repository itself
-(file names and `Superseded:` lines).
-
 ## Repository location
 
 ```bash
@@ -130,8 +115,8 @@ When the design moves on from an ADR, **keep the old ADR**: boards and bitstream
 built on the old decision may still be in the field and supported.
 
 1. Write a new ADR for the new decision. In its `## Considered Options`, describe
-   the old approach ("we did this, and dropped it, because..."). Mention the old ADR
-   number only inside the ADR repository.
+   the old approach ("we did this, and dropped it, because...") and give the old ADR
+   number.
 2. Run `adr.py supersede OLD NEW`.
 
 Never delete an ADR unless the user asks to.

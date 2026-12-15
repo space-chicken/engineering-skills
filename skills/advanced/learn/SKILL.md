@@ -54,7 +54,9 @@ Fixed. Every card has these parts:
 
 Global rule: a card is always **out of context**. No project, product, customer or
 company names, no ADR numbers, no file paths, no terms the `dictionary` skill lists
-under a company scope.
+under a company scope. This includes the user's own text (Q&A, summary,
+elaboration): if it contains an ADR number or anything else from a project, do not
+save it; tell the user and ask them to write it again without it.
 
 ## Stages
 

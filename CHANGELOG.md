@@ -11,6 +11,19 @@ All notable changes, grouped by skill. Versions follow
   Context is read from the codebase and ADRs, and the user confirms it.
   Hard constraints and Guidelines are merged into Rules, each marked strict or
   preference. Escalation is removed.
+- `create-specification`: the interview asks no follow-up questions. Clarifying
+  vague terms now comes after the analysis, so the codebase can explain terms
+  first. New rule: never decide anything implementation-related.
+- `create-specification`: `SPECIFICATION.md` gives the ADR number of each decision
+  it refers to.
+
+- `learn`, `learn-topics`: cards and the user's saved text stay free of ADR
+  numbers, now that the `adr` privacy rule is removed.
+
+### Removed
+
+- `adr`: the privacy rule that kept ADR numbers out of every file outside the ADR
+  repository.
 
 ## v0.1.0 - 2026-12-13
 

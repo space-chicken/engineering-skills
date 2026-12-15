@@ -30,8 +30,8 @@ Pick the single best topic. It must be:
 - **One specific concept**, narrow enough for one paragraph. Narrow a broad topic
   to its most relevant part; leave the rest for later scans.
 - **General knowledge** of the field, as found in books and articles.
-- **Out of context**: explainable without anything from the session's project. If
-  it is not, drop it.
+- **Out of context**: explainable without anything from the session's project
+  (names, file paths, ADR numbers, file contents). If it is not, drop it.
 - **Free of company terms**: look up its key terms with the `dictionary` skill. If
   one is listed under a company scope (any scope that is not a public vendor of
   FPGA, ASIC or EDA products), drop the topic. When unsure, drop it.
