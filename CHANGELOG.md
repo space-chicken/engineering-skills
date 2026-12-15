@@ -20,6 +20,8 @@ All notable changes, grouped by skill. Versions follow
 - `learn`, `learn-topics`: cards and the user's saved text stay free of ADR
   numbers, now that the `adr` privacy rule is removed.
 
+- `run-regression`: renamed from `regressions-baseline`.
+
 ### Removed
 
 - `adr`: the privacy rule that kept ADR numbers out of every file outside the ADR

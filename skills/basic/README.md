@@ -40,7 +40,7 @@ the main session checks a few of its values against the tool reports. The result
 (Git or SVN), target part, tool, utilization, logic-level distribution and the
 critical paths at the highest logic level.
 
-## Regressions baseline
+## Run regression
 
 An AI skill that keeps `REGRESSIONS.md`, the regression record of one module
 described by a `SPECIFICATION.md`. The first time, a separate AI agent finds the

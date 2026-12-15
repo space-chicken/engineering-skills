@@ -13,7 +13,7 @@ evaluation of modules, regression baselines and spaced-repetition learning.
 | [`adr`](skills/basic/README.md#adr) | basic | Records, searches and supersedes Architecture Decision Records for FPGA projects in one central repository. |
 | [`handoff`](skills/basic/README.md#handoff) | basic | Writes a handoff note so a new AI session can continue unfinished work, and picks it up again. |
 | [`ooc-evaluation`](skills/basic/README.md#ooc-evaluation) | basic | Synthesizes one module out of context (AMD Vivado, Intel/Altera Quartus, Microchip Libero, Lattice Radiant/Diamond) and writes an `OOC-<timestamp>.md` report: versions, part, tool, utilization, logic levels, critical paths. |
-| [`regressions-baseline`](skills/basic/README.md#regressions-baseline) | basic | Finds the tests of a module from its `SPECIFICATION.md`, runs them twice and records PASS/FAIL/HANG/UNSTABLE/SEED-DEPENDENT per test in `REGRESSIONS.md`; later runs append results per change. Tool-independent. |
+| [`run-regression`](skills/basic/README.md#run-regression) | basic | Finds the tests of a module from its `SPECIFICATION.md`, runs them twice and records PASS/FAIL/HANG/UNSTABLE/SEED-DEPENDENT per test in `REGRESSIONS.md`; later runs append results per change. Tool-independent. |
 | [`create-specification`](skills/advanced/README.md#create-specification) | advanced | Interviews the user and writes a `SPECIFICATION.md` for a new feature or module, checked against the codebase and previous ADRs. Started by the user only. |
 | [`learn`](skills/advanced/README.md#learn) | advanced | Tutors the user with spaced repetition: one due learning card per call (read, reread and summarize, recall, review at 1-8 months). Started by the user only. |
 | [`learn-subject`](skills/advanced/README.md#learn-subject) | advanced | Lists proposed learning cards; the user picks the ones to learn, the rest are deleted. Started by the user only. |
@@ -33,7 +33,7 @@ skills/
 │   ├── dictionary/            SKILL.md, scripts/dictionary.py, data/
 │   ├── handoff/               SKILL.md
 │   ├── ooc-evaluation/        SKILL.md, references/ (one file per vendor, agent instructions)
-│   └── regressions-baseline/  SKILL.md, references/ (agent instructions)
+│   └── run-regression/        SKILL.md, references/ (agent instructions)
 └── advanced/
     ├── create-specification/  SKILL.md
     ├── learn/                 SKILL.md, scripts/cards.py

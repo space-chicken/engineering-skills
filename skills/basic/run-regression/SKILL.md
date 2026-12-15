@@ -1,9 +1,9 @@
 ---
-name: regressions-baseline
+name: run-regression
 description: Create or update REGRESSIONS.md, the regression record of one FPGA module described by a SPECIFICATION.md. The first time, finds the tests of the module, runs them twice and records PASS/FAIL/HANG/UNSTABLE/SEED-DEPENDENT per test; later, reruns the same tests once and appends the results. Tool-independent. Use when the user or another agent asks for a regression baseline, to rerun the regressions of a module, or to check a change of a module against its previous test results.
 ---
 
-# regressions-baseline
+# run-regression
 
 Keeps `REGRESSIONS.md`, next to `SPECIFICATION.md`: how the tests of one module
 are run and, per test, the result of every run.
