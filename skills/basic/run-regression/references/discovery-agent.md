@@ -25,13 +25,21 @@ Search the sources for the declaration of the module (`module <name>`,
 
 ## 2. Tests in scope
 
-All tests count, enabled or disabled; mark the disabled ones.
+All tests count, enabled or disabled; mark the disabled ones. Use only the level
+closest to the module:
 
-- **Existing module:** tests whose DUT (top of the testbench) is the module
-  (**direct**). If there are none, tests whose testbench instantiates the module
-  at any depth (**higher-level**).
-- **New module:** for each Context module, apply the same rule: its direct tests,
-  or, if none, its higher-level tests (**context**).
+1. **unit**: tests whose DUT (top of the testbench) is the module.
+2. **subsystem**: if there are no unit tests, tests whose testbench instantiates
+   the module at any depth, below the top-level design of the project.
+3. **system**: if there are neither, tests whose DUT is the top-level design of
+   the project and that contain the module.
+
+- **Existing module:** apply this to the module.
+- **New module:** apply this to each Context module; each gets its own closest
+  level.
+
+If the top-level design cannot be told apart from a subsystem, return the
+question with what you found.
 
 List each test at the finest level the runner can run on its own: test, testcase
 or subtest.
@@ -52,10 +60,10 @@ or subtest.
 Return only:
 
 - module: new or existing (with the declaration's file if existing);
-- scope used and why;
+- level used (unit / subsystem / system, per module for a new module) and why;
 - how tests are run (runner, command template, working directory, environment
   setup);
 - seed control and timeout;
-- one line per test: name, kind (direct / higher-level / context), disabled
+- one line per test: name, level (unit / subsystem / system), module tested, disabled
   (yes/no, with source), exact command, expected run time or `unknown`;
 - questions, if any.

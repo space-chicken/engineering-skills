@@ -43,12 +43,14 @@ critical paths at the highest logic level.
 ## Run regression
 
 An AI skill that keeps `REGRESSIONS.md`, the regression record of one module
-described by a `SPECIFICATION.md`. The first time, a separate AI agent finds the
-tests of the module (its own tests, else higher-level tests that contain it; for
-a new module, the tests of the modules it touches) and the user confirms the
-list. Another agent runs them twice and writes the file: how the tests are run,
-then one entry per test with PASS, FAIL, HANG, UNSTABLE (status changed with the
-same seed) or SEED-DEPENDENT (status changed with different seeds), the tool's
-message and the seed. Later runs execute each test once and append a result
-labeled with the change being checked. Tool-independent: how tests are run is
-taken from the project.
+described by a `SPECIFICATION.md`: one file per specification. The first time, a
+separate AI agent finds the tests closest to the module (unit tests, else
+subsystem tests, else system tests; for a new module, those of the modules it
+touches) and the user confirms the list. Another agent runs them once and writes
+the file: how the tests are run, the tests, and a run section with PASS, FAIL or
+HANG, the time, the seed and the tool's message per test. Later runs execute the
+same tests the way the file describes and append a new run section, labeled with
+the change being checked; the run succeeds if no test status changed. After each
+run, a third agent lists the cases of the specification that no test covers, in
+the file's Coverage section. Tool-independent: how tests are run is taken from
+the project.

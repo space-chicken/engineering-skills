@@ -21,6 +21,12 @@ All notable changes, grouped by skill. Versions follow
   numbers, now that the `adr` privacy rule is removed.
 
 - `run-regression`: renamed from `regressions-baseline`.
+- `run-regression`: the baseline runs once; UNSTABLE and SEED-DEPENDENT are
+  removed. Tests are taken from the closest level only (unit, else subsystem,
+  else system). Each run appends its own section with the time per test; a rerun
+  reports SUCCESS if no test status changed. A new coverage agent lists the
+  specification cases no test covers, in the Coverage section of
+  `REGRESSIONS.md`.
 
 ### Removed
 
