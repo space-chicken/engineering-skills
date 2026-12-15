@@ -40,6 +40,27 @@ and writes nothing.
 - [`create-specification`](#create-specification) skill (its `SPECIFICATION.md`)
 - [`adr`](../basic/README.md#adr) skill (optional: without it, previous decisions are not checked)
 
+## Implement solution
+
+An AI skill, started only by the user, that implements a `SOLUTION.md` checked by
+`solution-modeling`. It first shows the plan: which module and which file
+(relative path) change, and what changes, in plain text. The user asks for
+changes or clarifications until they accept or abort it; anything the solution
+does not describe is shown as a deviation for the user to accept or fix in the
+solution. The accepted plan goes to `PLAN.md`. It then proposes test cases in
+plain text (DUT signals and values, optionally by category, no test code) for
+`TESTS.md`. Agents then change the code, file by file, without committing; the
+skill stops and asks if an item cannot be done as planned. Finally, an agent
+checks the written code against the specification, the solution, the plan and
+the active ADRs, and reports each problem with a severity. Aborting before the
+code is changed deletes `PLAN.md` and `TESTS.md`.
+
+### Dependencies
+
+- [`solution-modeling`](#solution-modeling) skill (its `SOLUTION.md`, with no open high or medium point)
+- [`create-specification`](#create-specification) skill (its `SPECIFICATION.md`)
+- [`adr`](../basic/README.md#adr) skill (optional: without it, previous decisions are not checked)
+
 ## Learn
 
 An AI skill, started only by the user, that tutors the user with spaced repetition.

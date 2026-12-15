@@ -11,6 +11,10 @@ All notable changes, grouped by skill. Versions follow
   `SPECIFICATION.md` against the specification, ADRs and the codebase, reports
   each problem with a severity, and iterates until no high or medium problem is
   left. Keeps the result in `SOLUTION.md`.
+- `implement-solution`: new skill. Plans the implementation of a checked
+  `SOLUTION.md` with the user (`PLAN.md`), proposes plain-text test cases
+  (`TESTS.md`), runs agents that change the code, and checks the written code
+  against the specification, the solution and ADRs.
 
 ### Changed
 

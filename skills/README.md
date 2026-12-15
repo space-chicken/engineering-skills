@@ -4,5 +4,5 @@
   (`adr`, `dictionary`, `handoff`, `ooc-evaluation`,
   `run-regression`).
 - [advanced](advanced/README.md): skills that build on basic skills to carry out
-  larger tasks (`create-specification`, `solution-modeling`, `learn`,
-  `learn-subject`, `learn-topics`).
+  larger tasks (`create-specification`, `solution-modeling`,
+  `implement-solution`, `learn`, `learn-subject`, `learn-topics`).
